@@ -6,7 +6,7 @@ public class ItineraryGenerator {
         String name;
         String type;
         String start;
-        String duration; // format "2h", "1.5h"
+        String duration;
         double cost;
         int score;
         double durationHours;
@@ -31,7 +31,6 @@ public class ItineraryGenerator {
         }
     }
 
-    // Oman-based activities
     public static List<Activity> getActivities() {
         return Arrays.asList(
                 new Activity("Sultan Qaboos Grand Mosque", "Culture", "09:00", "2h", 0, 3),
@@ -47,7 +46,6 @@ public class ItineraryGenerator {
         );
     }
 
-    // Max activities per day
     private static Map<String, Integer> maxActivitiesMap = Map.of(
             "relaxed", 2,
             "balanced", 3,
@@ -89,7 +87,7 @@ public class ItineraryGenerator {
         return Math.max(1, Math.min(score, 10));
     }
 
-    // Select activities for a day respecting max activities and duration
+
     public static List<Activity> selectActivitiesForDay(List<Activity> activities, int userScore, String travelStyle) {
         activities.sort(Comparator.comparingInt(a -> Math.abs(a.score - userScore)));
 
@@ -113,7 +111,7 @@ public class ItineraryGenerator {
         return dayActivities;
     }
 
-    // Generate full itinerary for multiple days
+
     public static List<List<Activity>> generateItinerary(String travelStyle, double budget, int days) {
         if (days <= 0) throw new IllegalArgumentException("Number of days must be at least 1.");
 
@@ -123,7 +121,7 @@ public class ItineraryGenerator {
 
         for (int i = 0; i < days; i++) {
             if (allActivities.isEmpty()) {
-                allActivities = new ArrayList<>(getActivities()); // reuse if not enough activities
+                allActivities = new ArrayList<>(getActivities());
             }
 
             List<Activity> dayActs = selectActivitiesForDay(allActivities, userScore, travelStyle);
@@ -143,12 +141,12 @@ public class ItineraryGenerator {
 
         int dayNum = 1;
         for (List<Activity> dayActs : itinerary) {
-            // Insert rest days
+
             if (travelStyle.equalsIgnoreCase("relaxed") && dayNum % 3 == 0) {
-                System.out.println("\nDay " + dayNum + ": Rest Day 🛌");
+                System.out.println("\nDay " + dayNum + ": Rest Day");
                 dayNum++;
             } else if (travelStyle.equalsIgnoreCase("balanced") && dayNum % 5 == 0) {
-                System.out.println("\nDay " + dayNum + ": Rest Day 🛌");
+                System.out.println("\nDay " + dayNum + ": Rest Day");
                 dayNum++;
             }
 
